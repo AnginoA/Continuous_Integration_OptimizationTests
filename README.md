@@ -62,9 +62,9 @@ See [CI_EXPLANATION.md](CI_EXPLANATION.md) for complete details on:
 
 This project demonstrates best practices for reproducible computational research:
 
-- ✅ **Automated Testing:** CI verifies correctness on every commit
-- ✅ **Zenodo Archiving:** Each version can be archived with permanent DOI
-- ✅ **Complete Environment:** Pinned dependencies ensure reproducibility
+- ✅ **Automated Testing:** CI runs the example tests for configured pushes and pull requests
+- ✅ **Zenodo Archiving:** Published releases can be archived with a DOI when the integration is enabled
+- ✅ **Environment:** `requirements.txt` lists minimum dependency versions; record exact versions for a release
 - ✅ **Citation Metadata:** CITATION.cff and .zenodo.json for proper attribution
 
 ### How to Cite
@@ -83,5 +83,5 @@ https://doi.org/10.5281/zenodo.XXXXXXX
 1. Ensure all tests pass
 2. Create a version tag: `git tag -a v1.0.0 -m "Release version 1.0.0"`
 3. Push tag: `git push origin v1.0.0`
-4. Archive on Zenodo (see [Zenodo_Tutorial.html](Zenodo_Tutorial.html))
+4. Publish a GitHub release for the tag and verify the Zenodo archive (see [Zenodo_Tutorial.html](Zenodo_Tutorial.html))
 5. Add DOI badge to README

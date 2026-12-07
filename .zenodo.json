@@ -1,12 +1,12 @@
 {
     "title": "Continuous Integration for Numerical Optimization: Reproducible Testing Framework",
-    "description": "<p><strong>A reproducible research software demonstrating continuous integration for numerical optimization algorithms.</strong></p><p>This repository contains a complete framework for automated testing of gradient descent optimization methods using benchmark functions with known analytical solutions (Rosenbrock and Sphere functions). The project demonstrates best practices for reproducible computational research including:</p><ul><li>Automated CI/CD testing via GitHub Actions</li><li>Verification against analytical solutions</li><li>Complete environment specification with pinned dependencies</li><li>Comprehensive documentation and tutorials</li><li>Test output archiving for reproducibility verification</li></ul><p><strong>Contents:</strong></p><ul><li>Gradient descent optimizer implementation (optimizer.py)</li><li>Benchmark test functions with analytical solutions (test_functions.py)</li><li>Automated test suite (test_minimal.py, test_optimization.py)</li><li>CI/CD workflow configuration (.github/workflows/)</li><li>Interactive HTML tutorial (CI_Tutorial.html)</li><li>Complete documentation (README.md, CI_EXPLANATION.md)</li></ul><p><strong>Use Cases:</strong> This framework is designed for researchers developing new optimization methods who need automated verification that their algorithms correctly solve benchmark problems. Each archived version represents a tested, reproducible state of the codebase suitable for citation in academic publications.</p>",
+    "description": "<p>A research software example demonstrating continuous integration for numerical optimization.</p><p>The repository tests gradient descent against the known minima of the Rosenbrock and Sphere functions using GitHub Actions. It includes source code, tests, dependency requirements, documentation and two HTML tutorials: one on continuous integration and one on archiving releases with Zenodo.</p><p>For a reproducible release, check the relevant CI results, record exact dependency and runtime versions, and preserve any data and test evidence needed to reproduce the results.</p>",
     "upload_type": "software",
     "creators": [
         {
             "name": "Angino, Andrea",
-            "affiliation": "FernUni Schweiz",
-            "orcid": ""
+            "affiliation": "UniDistance Suisse",
+            "orcid": "0009-0000-8525-375X"
         }
     ],
     "keywords": [
@@ -34,7 +34,5 @@
             "resource_type": "software"
         }
     ],
-    "contributors": [],
-    "notes": "This software archive represents a specific version tested and validated by continuous integration. The archived code exactly matches the state verified by automated tests, ensuring full reproducibility of results.",
-    "version": ""
+    "notes": "Check the release commit against the relevant CI run and include the materials required to reproduce the results."
 }

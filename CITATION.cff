@@ -5,8 +5,8 @@ abstract: "A reproducible research software demonstrating continuous integration
 authors:
   - family-names: "Angino"
     given-names: "Andrea"
-    affiliation: "FernUni Schweiz"
-    email: "andrea.angino@fernuni.ch"
+    affiliation: "UniDistance Suisse"
+    email: "andrea.angino@unidistance.ch"
     orcid: "https://orcid.org/0009-0000-8525-375X"
 type: software
 keywords:
@@ -25,6 +25,4 @@ keywords:
 license: MIT
 repository-code: "https://github.com/AnginoA/Continuous_Integration_OptimizationTests"
 url: "https://github.com/AnginoA/Continuous_Integration_OptimizationTests"
-# doi: ""  # Will be filled automatically by Zenodo after first release
-# version: ""  # Will be filled from Git tag
-# date-released: ""  # Will be filled from release date
+# Add the DOI, version and release date when available.
