@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "Continuous Integration for Numerical Optimization: Reproducible Testing Framework"
+abstract: "A reproducible research software demonstrating continuous integration for numerical optimization algorithms. This framework provides automated testing of gradient descent methods using benchmark functions with known analytical solutions (Rosenbrock and Sphere functions), demonstrating best practices for reproducible computational research."
+authors:
+  - family-names: "Angino"
+    given-names: "Andrea"
+    affiliation: "FernUni Schweiz"
+    email: "andrea.angino@fernuni.ch"
+    orcid: "https://orcid.org/0009-0000-8525-375X"
+type: software
+keywords:
+  - continuous integration
+  - reproducibility
+  - numerical optimization
+  - gradient descent
+  - benchmark functions
+  - rosenbrock function
+  - sphere function
+  - automated testing
+  - GitHub Actions
+  - research software engineering
+  - FAIR principles
+  - computational science
+license: MIT
+repository-code: "https://github.com/AnginoA/Continuous_Integration_OptimizationTests"
+url: "https://github.com/AnginoA/Continuous_Integration_OptimizationTests"
+# doi: ""  # Will be filled automatically by Zenodo after first release
+# version: ""  # Will be filled from Git tag
+# date-released: ""  # Will be filled from release date

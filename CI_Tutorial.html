@@ -4,7 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Continuous Integration for Numerical Computing - Tutorial</title>
+    <title>Primer: Continuous Integration for Numerical Computing and Reproducibility</title>
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
     <style>
         * {
             margin: 0;
@@ -273,32 +279,32 @@
 <body>
     <div class="container">
         <header>
-            <h1>Continuous Integration for Numerical Computing</h1>
+            <h1>Primer: Continuous Integration for Numerical Computing and Reproducibility</h1>
             <div class="meta">
-                Last Updated: 18 Feb, 2026 | Author: Andrea Angino
+                Last Updated: 18 Feb, 2026 | Author: Andrea Angino & Matthias Voigt
             </div>
         </header>
 
         <div class="definition">
             <p><strong>Continuous Integration (CI)</strong> is a software development practice where code changes are
-                automatically tested every time they are committed to a repository. In numerical computing and
+                automatically tested every time they are committed to a repository such as GitHub. In numerical
+                computing and
                 scientific programming, CI ensures that mathematical algorithms maintain their correctness and precision
-                across code changes.</p>
+                across code changes. Therefore, instead of manually running tests, CI automates this process to catch
+                bugs
+                early making this practice especially useful for projects with multiple developers such as
+                community projects.
+            </p>
         </div>
 
-        <p>This tutorial demonstrates how to implement CI for a numerical optimization problem, ensuring that your
-            gradient descent optimizer consistently finds known analytical solutions.</p>
 
-        <h2>What is Continuous Integration?</h2>
 
-        <p>Continuous Integration is the practice of automatically building and testing code whenever changes are pushed
-            to a version control system (like Git/GitHub). Instead of manually running tests, CI automates this process
-            to catch bugs early.</p>
 
-        <h3>Why is CI Important for Numerical Computing?</h3>
+
+        <h2>Why is CI Important for Numerical Computing?</h2>
 
         <ul>
-            <li><strong>Numerical Stability:</strong> Ensures algorithms don't degrade in precision over time</li>
+            <li><strong>Numerical Stability:</strong> Ensures algorithms do not degrade in precision over time</li>
             <li><strong>Reproducibility:</strong> Verifies results remain consistent across environments</li>
             <li><strong>Regression Detection:</strong> Catches when "improvements" actually break existing functionality
             </li>
@@ -308,24 +314,41 @@
 
         <h2>Example: Testing a Gradient Descent Optimizer</h2>
 
-        <p>We'll use a real-world example: verifying that a gradient descent optimizer can find known minima of
+        <p>This tutorial demonstrates how to implement CI for a simple numerical optimization algorithm. Here we assume
+            that the reader has basic understanding of Git/GitHub and Python as programming language.</p>
+        <p>We will verify that the gradient descent optimizer can find known minima of
             benchmark optimization functions.</p>
 
-        <h3>Use Case: Developing a New Optimization Method</h3>
-
-        <p><strong>Scenario:</strong> Imagine you're developing a new optimization algorithm or improving an existing
-            gradient descent method. You make changes to the learning rate schedule, add momentum, or implement adaptive
-            step sizes. How do you ensure your modifications don't break the optimizer's ability to solve even simple
+        <p><strong>Scenario:</strong> Imagine you are developing a new optimization algorithm or improving an existing
+            gradient descent method. You make changes in the algorithm for trying to improve performances.
+            How do you ensure your modifications do not break the optimizer's ability to solve even simple
             problems?</p>
 
-        <p><strong>Solution:</strong> Continuous Integration provides automated verification that runs every time you
-            push code. The CI tests guarantee that your optimizer still works on benchmark problems with known solutions
-            (like Rosenbrock and Sphere functions). If you accidentally introduce a bug, maybe a sign error in the
-            gradient update or an incorrect convergence condition, the CI will catch it immediately with a red ❌ status,
-            preventing broken code from reaching the main branch.</p>
+        <p><strong>Solution:</strong> Continuous Integration provides automated verification routines that run every
+            time you
+            push code to the repository. The CI tests guarantee that your optimizer still works on benchmark problems
+            with known solutions.
+            If you accidentally introduce a bug in your code, CI will catch it immediately,
+            preventing broken code from reaching the main branch of the repository.
+            Code changes would be written in a new branch and only merged with the main branch if the correctedness of
+            the changes are confirmed by CI.</p>
 
         <p>This safety net allows you to experiment freely, knowing that fundamental correctness is continuously
             verified without manual testing.</p>
+
+        <h3>The Gradient Descent Algorithm</h3>
+
+        <p>Gradient descent is an iterative first-order optimization algorithm that minimizes a function by repeatedly
+            stepping in the direction of the negative gradient. Starting from an initial guess \(x_0\), each update
+            moves the
+            current point downhill by a step proportional to the local slope:</p>
+
+        \[x_{k+1} = x_k - \alpha \nabla f(x_k)\]
+
+        <p>where \(\alpha\) is the <em>learning rate</em> and \(\nabla f(x_k)\) is the gradient at the current
+            point. Iteration continues until the gradient magnitude falls below a convergence tolerance.</p>
+
+
 
         <h3>The Test Functions</h3>
 
@@ -343,14 +366,14 @@
             <tbody>
                 <tr>
                     <td><strong>Rosenbrock</strong></td>
-                    <td>f(x,y) = (1-x)² + 100(y-x²)²</td>
-                    <td>(1, 1)</td>
+                    <td>\(f(x,y) = (1-x)^2 + 100(y-x^2)^2\)</td>
+                    <td>\((1,\, 1)\)</td>
                     <td>0</td>
                 </tr>
                 <tr>
                     <td><strong>Sphere</strong></td>
-                    <td>f(x,y) = x² + y²</td>
-                    <td>(0, 0)</td>
+                    <td>\(f(x,y) = x^2 + y^2\)</td>
+                    <td>\((0,\, 0)\)</td>
                     <td>0</td>
                 </tr>
             </tbody>
@@ -395,10 +418,47 @@
         
         <span class="highlight-keyword">return</span> x, objective_fn(x), iteration + 1
 </code></pre>
+        <h3>The CI Pipeline</h3>
+        The CI workflow automatically runs tests every time you do a <em>GitHub action</em> such as pushing code to the
+        repository. The following is a simple example of such a pipeline but it can be customized to fulfill your needs:
+        More complicated pipelines can include additional steps such as building documentation, packaging code, or
+        deploying to production. The key point is that the testing step is automated and runs in a clean environment
+        every time you make changes to your code.
 
-        <h3>Writing CI Tests</h3>
+        <br>
+        <div class="workflow-diagram">
+            <br>
+            <div class="workflow-step">
+                <strong>Step 1: TRIGGER</strong><br>
+                Developer pushes code to GitHub
+            </div>
+            <div class="workflow-step">
+                <strong>Step 2: SETUP and INSTALL</strong><br>
+                GitHub Actions creates clean Python environment and installs dependencies (numpy, pytest)
+            </div>
+            <div class="workflow-step">
+                <strong>Step 3: TEST</strong><br>
+                Runs optimization tests automatically
+            </div>
+            <div class="workflow-step">
+                <strong>Step 4: REPORT</strong><br>
+                Shows ✅ green if tests pass, ❌ red if they fail
+            </div>
+        </div>
 
-        <p>The key to numerical CI is testing against <strong>known analytical solutions</strong>:</p>
+        <br>
+        <p> To implement the pipeline, the user has to create the following files: </p>
+        <ul>
+            <li><code>optimizer.py</code> - Contains the implementation of the optimization algorithm, see above</li>
+            <li><code>test_minimal.py</code> - Contains the CI tests that verify the optimizer's correctness</li>
+            <li><code>.github/workflows/optimization_tests.yml</code> - GitHub Actions workflow configuration file</li>
+        </ul>
+
+        <h4>Writing CI Tests</h4>
+
+        <p>The following files contains the CI tests that verify the optimizer's correctness.
+            This is a file that is runned by the CI pipeline every time a trigger is activated. It checks that the
+            optimizer can find the known minima of the Rosenbrock and Sphere functions within specified tolerances.</p>
 
         <pre><code><span class="highlight-comment"># test_minimal.py</span>
 <span class="highlight-keyword">import</span> pytest
@@ -435,36 +495,16 @@
     print(<span class="highlight-string">f"✓ Converged in {iters} iterations to {result}"</span>)
 </code></pre>
 
-        <h2>The CI Pipeline</h2>
 
-        <div class="workflow-diagram">
-            <h3 style="margin-top: 0;">Automated Workflow</h3>
-            <div class="workflow-step">
-                <strong>Step 1: TRIGGER</strong><br>
-                Developer pushes code to GitHub
-            </div>
-            <div class="workflow-step">
-                <strong>Step 2: SETUP</strong><br>
-                GitHub Actions creates clean Python environment
-            </div>
-            <div class="workflow-step">
-                <strong>Step 3: INSTALL</strong><br>
-                Installs dependencies (numpy, pytest)
-            </div>
-            <div class="workflow-step">
-                <strong>Step 4: TEST</strong><br>
-                Runs optimization tests automatically
-            </div>
-            <div class="workflow-step">
-                <strong>Step 5: REPORT</strong><br>
-                Shows ✅ green if tests pass, ❌ red if they fail
-            </div>
-        </div>
+        <h4>GitHub Actions Configuration</h4>
 
-        <h3>GitHub Actions Configuration</h3>
-
-        <p>Create <code>.github/workflows/optimization_tests.yml</code>:</p>
-
+        <p> In our example, the following file configures GitHub Actions to run the tests defined above every time code
+            is pushed to the repository. It sets up a Python environment, installs dependencies, and executes the tests,
+            reporting results back to GitHub.
+            In general, the workflow file can be customized to include additional steps such as building documentation,
+            packaging code, or deploying to production. The key point is that the testing step is automated and runs in
+            a clean environment every time you make changes to your code.
+        </p>
         <pre><code><span class="highlight-comment"># .github/workflows/optimization_tests.yml</span>
 name: Optimization Tests CI
 
@@ -526,9 +566,9 @@ jobs:
             problems immediately after every code change, providing confidence that fundamental correctness is
             maintained throughout development.</p>
 
-        <h2>Success vs Failure Cases</h2>
+        <h3>Success vs Failure Cases</h3>
 
-        <h3>✅ Success Case: Tests Pass</h3>
+        <h4>✅ Success Case: Tests Pass</h4>
 
         <div class="success">
             <strong>Output:</strong>
@@ -542,7 +582,7 @@ test_minimal.py::test_sphere PASSED
             <p><strong>GitHub Status:</strong> 🟢 Green checkmark - Code is safe to merge!</p>
         </div>
 
-        <h3>❌ Failure Case: Tests Fail</h3>
+        <h4>❌ Failure Case: Tests Fail</h4>
 
         <div class="failure">
             <strong>Output (when precision requirement is too strict):</strong>
@@ -558,33 +598,24 @@ Max absolute difference: 2.24e-06 exceeds tolerance 1e-10
 
 
 
-            
-</code></pre>
 
-        <h3>Installation</h3>
-        <pre><code>pip install -r requirements.txt</code></pre>
-
-        <h3>Run Tests (Success Mode)</h3>
-        <pre><code>pytest test_minimal.py -v -s</code></pre>
+        </code></pre>
 
 
-        <pre><code><span class="highlight-comment"># Windows PowerShell:</span>
-$env:CI_DEMO_FAILURE="1"; pytest test_minimal.py -v -s
 
-<span class="highlight-comment"># Linux/Mac:</span>
-CI_DEMO_FAILURE=1 pytest test_minimal.py -v -s
-</code></pre>
+
 
         <a href="https://github.com/AnginoA/Continuous_Integration_OptimizationTests" class="try-it">
             Try it on GitHub →
         </a>
 
-        <h2>Advantages of CI for Numerical Computing</h2>
+        <h2>Advantages and Disadvantages of CI for Numerical Computing</h2>
 
         <div class="advantages">
             <h3>Benefits:</h3>
             <ul>
-                <li><strong>Automatic Verification:</strong> No need to manually check if optimizers still work</li>
+                <li><strong>Automatic Verification:</strong> No need to manually check if code still works correctly
+                </li>
                 <li><strong>Early Bug Detection:</strong> Catch precision issues before they reach production</li>
                 <li><strong>Reproducibility:</strong> Same tests run in identical environments every time</li>
                 <li><strong>Safe Refactoring:</strong> Improve code structure without fear</li>
@@ -593,8 +624,6 @@ CI_DEMO_FAILURE=1 pytest test_minimal.py -v -s
                 <li><strong>Multiple Python Versions:</strong> Test against Python 3.8, 3.9, 3.10, etc.</li>
             </ul>
         </div>
-
-        <h2>Challenges in Numerical CI</h2>
 
         <div class="disadvantages">
             <h3>Considerations:</h3>
@@ -621,19 +650,7 @@ CI_DEMO_FAILURE=1 pytest test_minimal.py -v -s
             <li><strong>Document Assumptions:</strong> Explain why specific tolerances were chosen</li>
         </ol>
 
-        <h2>Related Topics</h2>
 
-        <div>
-            <span class="tag">Testing</span>
-            <span class="tag">DevOps</span>
-            <span class="tag">Numerical Computing</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">Optimization</span>
-            <span class="tag">Gradient Descent</span>
-            <span class="tag">Python</span>
-            <span class="tag">pytest</span>
-            <span class="tag">Scientific Computing</span>
-        </div>
 
         <h2>Additional Resources</h2>
 
@@ -684,6 +701,23 @@ CI_DEMO_FAILURE=1 pytest test_minimal.py -v -s
             <li><a href="https://github.com/AnginoA/Continuous_Integration_OptimizationTests">Full Project on GitHub</a>
                 – Working example from this tutorial</li>
         </ul>
+
+        <h2>Related Topics</h2>
+
+        <div>
+            <span class="tag">Testing</span>
+            <span class="tag">DevOps</span>
+            <span class="tag">Numerical Computing</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Optimization</span>
+            <span class="tag">Gradient Descent</span>
+            <span class="tag">Python</span>
+            <span class="tag">pytest</span>
+            <span class="tag">Scientific Computing</span>
+        </div>
+        <h2>Further Reading</h2>
+        <p>For guidance on archiving and citing a research software release, see the <a
+                href="Zenodo_Tutorial.html">Zenodo tutorial</a>.</p>
 
         <footer>
             <p><strong>Repository:</strong> <a

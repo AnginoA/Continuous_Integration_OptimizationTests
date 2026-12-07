@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenodo Integration for Reproducible Research - Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .definition {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .definition strong {
+            color: #2980b9;
+            font-size: 1.1em;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        .highlight-python {
+            color: #61afef;
+        }
+
+        .highlight-keyword {
+            color: #c678dd;
+        }
+
+        .highlight-string {
+            color: #98c379;
+        }
+
+        .highlight-comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+
+        .highlight-function {
+            color: #e5c07b;
+        }
+
+        ul,
+        ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .zenodo-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .zenodo-box strong {
+            color: #2980b9;
+        }
+
+        .workflow-diagram {
+            background: #e8f4f8;
+            color: #2c3e50;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .workflow-step {
+            background-color: rgba(255, 255, 255, 0.35);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #aed6f1;
+        }
+
+        .workflow-loop {
+            color: #2c3e50;
+            border: 2px dashed #3498db;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .best-practice {
+            background-color: #d1f2eb;
+            border-left: 4px solid #1abc9c;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background-color: #fef9e7;
+            border-left: 4px solid #f1c40f;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box > h3:first-child {
+            margin-top: 0;
+        }
+
+        .warning-box > :last-child {
+            margin-bottom: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 10px;
+            margin: 5px 5px 5px 0;
+            border-radius: 3px;
+            font-size: 0.85em;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        .doi-badge {
+            background: linear-gradient(135deg, #0077b5 0%, #005580 100%);
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .doi-badge:hover {
+            opacity: 0.9;
+        }
+
+        .citation-box {
+            background-color: #f8f9fa;
+            border: 2px dashed #6c757d;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .checklist {
+            background-color: #d1f2eb;
+            border-left: 4px solid #1abc9c;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist li {
+            list-style-type: none;
+            margin-bottom: 10px;
+        }
+
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 1.2em;
+            margin-right: 8px;
+            color: #1abc9c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Zenodo Integration for Reproducible Research</h1>
+            <div class="meta">
+                Last Updated: 18 Feb, 2026 | Author: Andrea Angino
+            </div>
+        </header>
+
+        <div class="definition">
+            <p><strong>Zenodo</strong> is an open-access repository that provides permanent Digital Object Identifiers
+                (DOIs) for research outputs, making them citable, discoverable, and archivable. Zenodo can archive
+                GitHub releases, complementing continuous integration (CI) tests of the code.</p>
+        </div>
+
+        <p>This tutorial demonstrates how to archive a numerical optimization project on Zenodo. Before publishing
+            a release, check that its tagged commit matches the code used for the results and has passed the relevant
+            CI tests. Zenodo does not perform those checks automatically.</p>
+
+        <h2>The Research Publication Workflow</h2>
+
+        <h3>Scenario: Submitting a Paper for Journal Review</h3>
+
+        <p><strong>Traditional Problem:</strong> You submit a paper describing a new optimization algorithm. During the
+            review process (which may take months), you continue developing the code. Reviewers request revisions. By
+            the time the paper is accepted, your code has changed significantly. Which version should readers cite? How
+            can they reproduce your exact results?</p>
+
+        <p><strong>Zenodo + CI Solution:</strong> Publish a release at each significant milestone (initial submission,
+            revisions, final acceptance) with the GitHub repository enabled in Zenodo. Verify that each release
+            corresponds to the tested code used for the results, then cite its version DOI.
+        </p>
+
+        <div class="workflow-diagram">
+            <h3 style="margin-top: 0;">Automated Research Workflow</h3>
+            <div class="workflow-step">
+                <strong>Step 1: DEVELOP & TEST</strong><br>
+                Write code → Push to GitHub → Check CI results for the release commit
+            </div>
+            <div class="workflow-step">
+                <strong>Step 2: CREATE RELEASE</strong><br>
+                Tag version (e.g., v1.0-submission) → Publish GitHub release → Zenodo archives it
+            </div>
+            <div class="workflow-step">
+                <strong>Step 3: AUTOMATIC ARCHIVE</strong><br>
+                Repository release snapshot → Archived by Zenodo → DOI assigned
+            </div>
+            <div class="workflow-step">
+                <strong>Step 4: CITE IN PAPER</strong><br>
+                Reference DOI in manuscript → Permanent link to exact code version
+            </div>
+            <div class="workflow-step">
+                <strong>Step 5: REVISIONS</strong><br>
+                Address reviewer comments →   Back to Step 1,  revisions restart the cycle
+            </div>
+        </div>
+
+        <h2>What Gets Archived for Reproducibility?</h2>
+
+        <p>A complete Zenodo deposit for numerical research should include everything needed to reproduce your
+            results:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Files in This Project</th>
+                    <th>Why It Matters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Source Code</strong></td>
+                    <td>optimizer.py<br>test_functions.py</td>
+                    <td>Exact implementation of algorithms</td>
+                </tr>
+                <tr>
+                    <td><strong>Test Suite</strong></td>
+                    <td>test_minimal.py<br>test_optimization.py</td>
+                    <td>Verification methodology</td>
+                </tr>
+                <tr>
+                    <td><strong>CI Configuration</strong></td>
+                    <td>.github/workflows/<br>optimization_tests.yml</td>
+                    <td>Automated testing setup</td>
+                </tr>
+                <tr>
+                    <td><strong>Environment</strong></td>
+                    <td>requirements.txt<br>pytest.ini</td>
+                    <td>Dependency requirements and test configuration; record exact versions separately</td>
+                </tr>
+                <tr>
+                    <td><strong>Test Evidence</strong></td>
+                    <td>CI logs (from GitHub Actions; not included automatically)</td>
+                    <td>Evidence of the test run, if preserved separately</td>
+                </tr>
+                <tr>
+                    <td><strong>Documentation</strong></td>
+                    <td>README.md<br>CI_Tutorial.html<br>CI_EXPLANATION.md</td>
+                    <td>How to use and understand the code</td>
+                </tr>
+                <tr>
+                    <td><strong>Metadata</strong></td>
+                    <td>.zenodo.json<br>CITATION.cff</td>
+                    <td>Proper citation and discovery</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>Zenodo archives the repository snapshot for the release. GitHub Actions logs, local results and data
+            outside that snapshot are not automatically included; preserve the materials needed to reproduce and
+            verify the results separately or include them in the release.</p>
+
+        <h2>Reproducibility Best Practices</h2>
+
+        <div class="best-practice">
+            <h3>How This Approach Supports Reproducibility</h3>
+            <ul>
+                <li><strong>Version matching:</strong> Release the commit used for the results and check its CI run.</li>
+                <li><strong>Environment:</strong> Record exact dependency and runtime versions to reduce drift.</li>
+                <li><strong>Test evidence:</strong> Check the results before release; Zenodo does not enforce CI success.</li>
+                <li><strong>Long-term access:</strong> Zenodo preserves releases.</li>
+            </ul>
+        </div>
+
+        <h2>Setting Up Zenodo Integration</h2>
+
+        <h3>Prerequisites</h3>
+
+        <div class="checklist">
+            <p><strong>Before You Start:</strong></p>
+            <ul>
+                <li>Create a Zenodo account (https://zenodo.org or sandbox.zenodo.org for testing)</li>
+                <li>Have a GitHub repository with CI configured (✓ You already have this: see <a href="CI_Tutorial.html">CI Tutorial</a>)</li>
+                <li>Understand <a href="https://git-scm.com/book/en/v2/Git-Basics-Tagging" target="_blank"> Git tagging</a> for version management</li>
+                <li>Know your <a href="https://orcid.org/register" target="_blank">ORCID</a> (optional but recommended for academic work)</li>
+            </ul>
+        </div>
+
+        <h3>Metadata Files</h3>
+
+        <p>This repository includes two complementary metadata files. The examples below are illustrative; review
+            the actual files and update them for your project.</p>
+
+        <h4>1. CITATION.cff (Citation File Format)</h4>
+
+        <p>This file tells others how to cite your software and can be used by GitHub's citation feature:</p>
+
+        <pre><code><span class="highlight-comment"># CITATION.cff</span>
+cff-version: 1.2.0
+message: <span class="highlight-string">"If you use this software, please cite it as below."</span>
+title: <span class="highlight-string">"Continuous Integration for Numerical Optimization"</span>
+authors:
+  - family-names: <span class="highlight-string">"Angino"</span>
+    given-names: <span class="highlight-string">"Andrea"</span>
+    affiliation: <span class="highlight-string">"UniDistance Suisse"</span>
+    email: <span class="highlight-string">"andrea.angino@unidistance.ch"</span>
+    orcid: <span class="highlight-string">"https://orcid.org/0009-0000-8525-375X"</span>
+type: software
+keywords:
+  - continuous integration
+  - reproducibility
+  - numerical optimization
+license: MIT
+repository-code: <span class="highlight-string">"https://github.com/AnginoA/Continuous_Integration_OptimizationTests"</span>
+</code></pre>
+
+        <h4>2. .zenodo.json (Zenodo Metadata)</h4>
+
+        <p>This file provides detailed information for Zenodo deposits:</p>
+
+        <pre><code>{
+  <span class="highlight-string">"title"</span>: <span class="highlight-string">"Continuous Integration for Numerical Optimization"</span>,
+  <span class="highlight-string">"description"</span>: <span class="highlight-string">"A reproducible research framework."</span>,
+  <span class="highlight-string">"upload_type"</span>: <span class="highlight-string">"software"</span>,
+  <span class="highlight-string">"creators"</span>: [{
+    <span class="highlight-string">"name"</span>: <span class="highlight-string">"Angino, Andrea"</span>,
+    <span class="highlight-string">"affiliation"</span>: <span class="highlight-string">"UniDistance Suisse"</span>,
+    <span class="highlight-string">"orcid"</span>: <span class="highlight-string">"https://orcid.org/0009-0000-8525-375X"</span>
+  }],
+  <span class="highlight-string">"keywords"</span>: [<span class="highlight-string">"reproducibility"</span>, <span class="highlight-string">"optimization"</span>],
+  <span class="highlight-string">"license"</span>: <span class="highlight-string">"MIT"</span>,
+  <span class="highlight-string">"access_right"</span>: <span class="highlight-string">"open"</span>
+}
+</code></pre>
+
+        <h3>Information You Need to Provide</h3>
+        <div class="warning-box">
+            <h3>⚠️ Information Only You Can Provide</h3>
+            <ol>
+                <li><strong>Your ORCID (recommended):</strong> Permanent researcher identifier
+                    (https://orcid.org)<br>
+                    → Update in both CITATION.cff and .zenodo.json</li>
+                <li><strong>Co-authors (if any):</strong> Add to both metadata files</li>
+                <li><strong>Funding Information (optional):</strong> Add grant numbers to .zenodo.json</li>
+                <li><strong>Related Publications (later):</strong> Link paper DOI once published</li>
+            </ol>
+        </div>
+
+        <h2>Connecting GitHub and Zenodo</h2>
+
+        <p>You do not need to write a workflow file or create a Zenodo token. Zenodo connects directly to your GitHub
+            account and archives every release you publish on an enabled repository.</p>
+
+        <ol>
+            <li><strong>Link your accounts:</strong> Log in to Zenodo with your GitHub account, or link GitHub from
+                your Zenodo profile. See <a href="https://help.zenodo.org/docs/profile/linking-accounts/"
+                    target="_blank">Linking your GitHub account</a>.</li>
+            <li><strong>Enable the repository:</strong> In Zenodo, open the profile menu → <strong>GitHub</strong> →
+                click <strong>Sync now</strong> → toggle the slider for your repository.</li>
+            <li><strong>Publish a release on GitHub:</strong> Open the repository → <strong>Releases</strong> →
+                <strong>Draft a new release</strong> → choose your tag (e.g., <code>v1.0-submission</code>) →
+                <strong>Publish release</strong>.</li>
+            <li><strong>Wait for the archive:</strong> Zenodo creates a record with a DOI. Open the record and check
+                <strong>External resources</strong> → <strong>Archived in</strong>. This can take some time.</li>
+        </ol>
+
+        <p><strong>Note:</strong> Zenodo archives published GitHub releases, not plain tags. Pushing a tag alone does
+            not create a DOI.</p>
+
+        <h2>Version Management for Paper Submissions</h2>
+
+        <p>Use semantic versioning with meaningful tags to track your research journey:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>Git Tag</th>
+                    <th>Zenodo Version</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Initial Submission</td>
+                    <td>v1.0-submission</td>
+                    <td>1.0</td>
+                    <td>Exact code used for initial results</td>
+                </tr>
+                <tr>
+                    <td>First Revision</td>
+                    <td>v1.1-revision1</td>
+                    <td>1.1</td>
+                    <td>Code after addressing reviewer comments</td>
+                </tr>
+                <tr>
+                    <td>Second Revision</td>
+                    <td>v1.2-revision2</td>
+                    <td>1.2</td>
+                    <td>Additional improvements</td>
+                </tr>
+                <tr>
+                    <td>Final Acceptance</td>
+                    <td>v2.0-published</td>
+                    <td>2.0</td>
+                    <td>Final version matching published paper</td>
+                </tr>
+                <tr>
+                    <td>Post-Publication</td>
+                    <td>v2.1, v2.2...</td>
+                    <td>2.1, 2.2...</td>
+                    <td>Continued development, bug fixes</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Creating a Release</h3>
+
+        <pre><code><span class="highlight-comment"># After tests pass and you're ready to submit paper:</span>
+git tag -a v1.0-submission -m <span class="highlight-string">"Version for journal submission"</span>
+git push origin v1.0-submission
+
+<span class="highlight-comment"># Then on GitHub: Releases → Draft a new release → choose v1.0-submission → Publish release</span>
+<span class="highlight-comment"># Publishing the release triggers Zenodo:</span>
+<span class="highlight-comment"># 1. Zenodo archives the release → 2. DOI assigned → 3. DOI ready to cite in manuscript!</span>
+</code></pre>
+
+        <h2>How to Cite Your Archived Code</h2>
+
+        <h3>In Your Manuscript</h3>
+
+        <div class="citation-box">
+            <strong>Example citation in paper:</strong><br><br>
+            The optimization algorithm implementation and all test code are<br>
+            archived on Zenodo with DOI: 10.5281/zenodo.XXXXXXX<br>
+            (Angino, A. (2026). Continuous Integration for Numerical<br>
+            Optimization: Reproducible Testing Framework (Version 1.0) [Software].<br>
+            Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX)
+        </div>
+
+        <h3>Citation Formats</h3>
+
+        <p>Zenodo automatically generates citations in multiple formats:</p>
+
+        <ul>
+            <li><strong>APA:</strong> For psychology, education journals</li>
+            <li><strong>IEEE:</strong> For engineering, computer science</li>
+            <li><strong>BibTeX:</strong> For LaTeX documents</li>
+            <li><strong>DataCite:</strong> Standard metadata format</li>
+        </ul>
+
+        <h3>CITATION.cff File Benefits</h3>
+
+        <p>With CITATION.cff in your repository:</p>
+
+        <ul>
+            <li>GitHub shows "Cite this repository" button automatically</li>
+            <li>Provides structured citation metadata for tools that support the format</li>
+            <li>Citation managers can extract information directly</li>
+            <li>Supports software citation principles</li>
+        </ul>
+
+        <h2>Reproducibility Checklist</h2>
+
+        <div class="checklist">
+            <p><strong>Before Creating Each Zenodo Release:</strong></p>
+            <ul>
+                <li>All CI tests pass on GitHub Actions</li>
+                <li>Record exact dependency and runtime versions; this project's requirements.txt specifies minimum versions</li>
+                <li>Review CITATION.cff and update version information if provided</li>
+                <li>.zenodo.json describes what's in this version</li>
+                <li>README documents how to run the code</li>
+                <li>Test outputs show expected convergence behavior</li>
+                <li>Any data files needed for reproduction are included</li>
+                <li>Include a license file appropriate for the project</li>
+            </ul>
+        </div>
+
+        <h2>What Happens After Upload?</h2>
+
+        <ol>
+            <li><strong>DOI Assignment:</strong> Zenodo assigns a permanent DOI (e.g., 10.5281/zenodo.XXXXXXX)</li>
+            <li><strong>Concept DOI:</strong> You also get a "concept DOI" that always points to the latest version</li>
+            <li><strong>Landing Page Created:</strong> Zenodo creates a webpage showing all files and metadata</li>
+            <li><strong>Indexing:</strong> Your deposit becomes searchable in Google Scholar, DataCite, etc.</li>
+            <li><strong>Badges Available:</strong> Add DOI badge to your README for visibility</li>
+        </ol>
+
+        <h2>Testing vs Production Zenodo</h2>
+
+        <div class="warning-box">
+            <h3>⚠️ Use Sandbox for Testing!</h3>
+            <p><strong>Sandbox Zenodo (sandbox.zenodo.org):</strong></p>
+            <ul>
+                <li>Test environment - uploads can be deleted</li>
+                <li>Use this while setting up your workflow</li>
+                <li>Same API as production Zenodo</li>
+                <li>DOIs don't work outside sandbox</li>
+            </ul>
+            <p><strong>Production Zenodo (zenodo.org):</strong></p>
+            <ul>
+                <li>Real, permanent deposits</li>
+                <li>Cannot delete once published (can only hide)</li>
+                <li>Use only when everything is tested and ready</li>
+                <li>DOIs are permanent and citable</li>
+            </ul>
+        </div>
+
+        <h2>Integration with Paper Workflow</h2>
+
+        <h3>Step-by-Step Research Publication Process</h3>
+
+        <ol>
+            <li><strong>Development Phase:</strong> Write code and review CI runs for the relevant changes</li>
+            <li><strong>Pre-Submission:</strong> Run final tests and check the materials needed for reproduction</li>
+            <li><strong>Create Release v1.0:</strong> Publish GitHub release → Zenodo archives → Get DOI</li>
+            <li><strong>Submit Manuscript:</strong> Include DOI in "Data Availability" section</li>
+            <li><strong>During Review:</strong> If code changes needed, create v1.1, v1.2... each with new DOI</li>
+            <li><strong>Paper Revisions:</strong> Update manuscript to reference correct version DOI</li>
+            <li><strong>Acceptance:</strong> Final release v2.0 matches published paper exactly</li>
+            <li><strong>Post-Publication:</strong> Continued development → new versions → all preserved</li>
+        </ol>
+
+        <h2>Remember to Link Paper and Code</h2>
+
+        <p>Once your paper is published, update .zenodo.json to link code and paper:</p>
+
+        <pre><code>{
+  <span class="highlight-string">"related_identifiers"</span>: [
+    {
+      <span class="highlight-string">"relation"</span>: <span class="highlight-string">"isSupplementTo"</span>,
+      <span class="highlight-string">"identifier"</span>: <span class="highlight-string">"10.1234/journal.paper.doi"</span>,
+      <span class="highlight-string">"scheme"</span>: <span class="highlight-string">"doi"</span>,
+      <span class="highlight-string">"resource_type"</span>: <span class="highlight-string">"publication-article"</span>
+    }
+  ]
+}
+</code></pre>
+
+        <p>This records the relationship in the archive metadata. Add a link to the code in the paper as well;
+            visibility of the relationship depends on the services indexing the records.</p>
+
+        <h2>Related Topics</h2>
+
+        <div>
+            <span class="tag">Zenodo</span>
+            <span class="tag">Reproducibility</span>
+            <span class="tag">FAIR Principles</span>
+            <span class="tag">DOI</span>
+            <span class="tag">Research Software</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Open Science</span>
+            <span class="tag">Archiving</span>
+        </div>
+
+        <h2>Additional Resources</h2>
+
+        <h3>Zenodo Documentation</h3>
+        <ul>
+            <li>
+                <strong>Zenodo Help - Versioning</strong><br>
+                <a href="https://help.zenodo.org/docs/deposit/manage-versions/">https://help.zenodo.org/#versioning</a><br>
+                <em>How Zenodo handles multiple versions and concept DOIs</em>
+            </li>
+        </ul>
+
+        <h3>Citation File Format</h3>
+        <ul>
+            <li>
+                <strong>Citation File Format (CFF)</strong><br>
+                <a href="https://citation-file-format.github.io/">https://citation-file-format.github.io/</a><br>
+                <em>Official specification and examples for CITATION.cff files</em>
+            </li>
+        </ul>
+
+        <h3>Reproducible Research</h3>
+        <ul>
+            <li>
+                <strong>The Turing Way - Reproducible Research</strong><br>
+                <a
+                    href="https://book.the-turing-way.org/reproducible-research/reproducible-research.html">https://book.the-turing-way.org/reproducible-research/reproducible-research.html</a><br>
+                <em>Comprehensive guide to reproducibility in research</em>
+            </li>
+            <li>
+                <strong>FAIR Principles</strong><br>
+                <a href="https://www.go-fair.org/fair-principles/">https://www.go-fair.org/fair-principles/</a><br>
+                <em>Findable, Accessible, Interoperable, Reusable data principles</em>
+            </li>
+        </ul>
+
+        <h3>Software Citation</h3>
+        <ul>
+            <li>
+                <strong>Software Citation Principles</strong><br>
+                <a
+                    href="https://www.force11.org/software-citation-principles">https://www.force11.org/software-citation-principles</a><br>
+                <em>Why and how to cite research software</em>
+            </li>
+        </ul>
+
+        <footer>
+            <p><strong>Repository:</strong> <a
+                    href="https://github.com/AnginoA/Continuous_Integration_OptimizationTests">github.com/AnginoA/Continuous_Integration_OptimizationTests</a>
+            </p>
+            <p><strong>Tutorial Pages:</strong> <a href="CI_Tutorial.html">CI Tutorial</a> | <a
+                    href="Zenodo_Tutorial.html">Zenodo Tutorial (this page)</a></p>
+            <p>© 2026 Andrea Angino. This content demonstrates reproducible research practices for continuous
+                integration
+                and permanent archiving of computational research.</p>
+        </footer>
+    </div>
+</body>
+
+</html>
